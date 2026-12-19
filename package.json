@@ -1,0 +1,20 @@
+{
+  "name": "vbox-smart-shop",
+  "version": "0.1.0",
+  "description": "Online vending shopping platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "vending",
+    "ecommerce",
+    "vbox"
+  ],
+  "author": "Zhansaya Sarsenbai",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
