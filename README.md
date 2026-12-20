@@ -6,8 +6,8 @@ developed as an educational internship project.
 ## Project Overview
 
 The application provides a customer-oriented interface
-for browsing vending products, placing orders and
-collecting purchases using QR codes.
+for selecting vending machines, browsing products,
+placing orders and collecting purchases using QR codes.
 
 ## Technologies
 
@@ -16,10 +16,21 @@ collecting purchases using QR codes.
 - HTML5
 - CSS3
 - JavaScript
+- REST API
+- Local Storage
+
+## Implemented Features
+
+- Responsive landing page
+- Vending machine locations
+- Location search
+- Machine availability filter
+- Machine selection
+- Local Storage
+- REST API
 
 ## Planned Features
 
-- Vending machine locations
 - Product catalog
 - Shopping cart
 - User authentication
@@ -28,6 +39,12 @@ collecting purchases using QR codes.
 - Simulated checkout
 - QR code generation
 - Order history
+
+## API Endpoints
+
+GET /api/health
+GET /api/machines
+GET /api/machines/:id
 
 ## Installation
 
@@ -38,12 +55,17 @@ collecting purchases using QR codes.
 
 ## Project Status
 
-Version: 0.1.0
+Version: 0.2.0
 
+December 19, 2026:
 Initial project structure and landing page.
 
+December 20, 2026:
+Vending machine locations, search, filtering
+and machine selection.
+
 This project is an educational prototype.
-Payments and vending operations will be simulated.
+Locations, payments and vending operations are simulated.
 
 ## Author
 

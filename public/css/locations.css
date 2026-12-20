@@ -1,0 +1,242 @@
+.locations-hero {
+    background: #e9f5ee;
+    padding: 65px 0;
+}
+
+.locations-hero h1 {
+    font-size: clamp(36px, 5vw, 52px);
+    line-height: 1.2;
+    letter-spacing: -2px;
+    margin-bottom: 15px;
+}
+
+.locations-hero p {
+    color: var(--gray);
+    font-size: 17px;
+}
+
+.locations-section {
+    padding: 55px 0 80px;
+    min-height: 500px;
+}
+
+.locations-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.locations-toolbar h2 {
+    font-size: 26px;
+}
+
+.locations-toolbar p {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+.filters {
+    display: flex;
+    gap: 12px;
+}
+
+.filters input,
+.filters select {
+    padding: 12px 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: white;
+    color: var(--dark);
+    font: inherit;
+    outline: none;
+}
+
+.filters input:focus,
+.filters select:focus {
+    border-color: var(--green);
+}
+
+.machines-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.location-card {
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px;
+    background: white;
+    transition: 0.2s;
+}
+
+.location-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+}
+
+.location-card.selected {
+    border: 2px solid var(--green);
+    background: #f5fbf7;
+}
+
+.location-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.location-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    background: var(--light-green);
+    border-radius: 15px;
+    font-size: 30px;
+}
+
+.status {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status.online {
+    background: #e3f6e9;
+    color: #16794b;
+}
+
+.status.offline {
+    background: #fce8e8;
+    color: #b33a3a;
+}
+
+.location-card h3 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.location-address {
+    color: var(--gray);
+    font-size: 14px;
+    min-height: 45px;
+}
+
+.location-details {
+    border-top: 1px solid var(--border);
+    margin-top: 15px;
+    padding-top: 15px;
+}
+
+.location-details p {
+    font-size: 14px;
+    color: var(--gray);
+    margin-bottom: 8px;
+}
+
+.select-btn {
+    width: 100%;
+    margin-top: 18px;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: var(--green);
+    color: white;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.select-btn:hover {
+    background: var(--dark-green);
+}
+
+.select-btn:disabled {
+    background: #e9eeeb;
+    color: #87918a;
+    cursor: not-allowed;
+}
+
+.selected-machine {
+    margin-top: 35px;
+    padding: 28px;
+    border: 1px solid #b8ddc7;
+    border-radius: 20px;
+    background: var(--light-green);
+}
+
+.selected-machine:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.selected-machine .eyebrow {
+    margin-bottom: 5px;
+}
+
+.selected-machine h3 {
+    font-size: 24px;
+}
+
+.selected-machine p {
+    color: var(--gray);
+}
+
+#selectionMessage {
+    width: 100%;
+    color: var(--green);
+    font-size: 14px;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    padding: 50px;
+    text-align: center;
+    color: var(--gray);
+    background: var(--background);
+    border-radius: 15px;
+}
+
+.demo-note {
+    color: var(--gray);
+    font-size: 13px;
+    text-align: center;
+    margin-top: 35px;
+}
+
+@media (max-width: 1000px) {
+    .machines-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .locations-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .filters {
+        flex-direction: column;
+    }
+
+    .machines-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .locations-hero {
+        padding: 40px 0;
+    }
+
+    .selected-machine .primary-btn {
+        width: 100%;
+    }
+}

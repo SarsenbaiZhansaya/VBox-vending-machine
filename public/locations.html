@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Locations | VBox Smart Shop</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/locations.css">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container navbar">
+
+        <a href="/" class="logo">
+            V<span>Box.</span>
+        </a>
+
+        <nav class="navigation">
+            <a href="/">Home</a>
+            <a href="/locations.html" class="active">
+                Locations
+            </a>
+            <a href="/#how-it-works">How it works</a>
+        </nav>
+
+        <span class="version">Smart Shop</span>
+
+    </div>
+</header>
+
+<main>
+
+    <section class="locations-hero">
+
+        <div class="container">
+
+            <span class="eyebrow">
+                FIND YOUR VBOX
+            </span>
+
+            <h1>Choose your location.</h1>
+
+            <p>
+                Select a vending machine to start
+                your shopping experience.
+            </p>
+
+        </div>
+
+    </section>
+
+    <section class="locations-section">
+
+        <div class="container">
+
+            <div class="locations-toolbar">
+
+                <div>
+                    <h2>Vending machines</h2>
+                    <p id="machineCount">Loading...</p>
+                </div>
+
+                <div class="filters">
+
+                    <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Search locations..."
+                            aria-label="Search locations"
+                    >
+
+                    <select id="statusFilter"
+                            aria-label="Filter by status">
+
+                        <option value="all">
+                            All machines
+                        </option>
+
+                        <option value="online">
+                            Available
+                        </option>
+
+                        <option value="offline">
+                            Unavailable
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div id="machinesGrid"
+                 class="machines-grid">
+            </div>
+
+            <div id="selectedMachine"
+                 class="selected-machine"
+                 hidden>
+
+                <div>
+                    <span class="eyebrow">
+                        SELECTED LOCATION
+                    </span>
+
+                    <h3 id="selectedName"></h3>
+
+                    <p id="selectedAddress"></p>
+                </div>
+
+                <button id="continueBtn"
+                        class="primary-btn">
+                    Continue to shop
+                </button>
+
+                <p id="selectionMessage"
+                   aria-live="polite"></p>
+
+            </div>
+
+            <p class="demo-note">
+                Educational prototype.
+                Locations and availability are simulated.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+
+    <div class="container footer-content">
+
+        <a href="/" class="logo">
+            V<span>Box.</span>
+        </a>
+
+        <p>
+            &copy; 2026 VBox Smart Shop.
+            Educational prototype.
+        </p>
+
+        <span>Version 0.2.0</span>
+
+    </div>
+
+</footer>
+
+<script src="js/locations.js"></script>
+
+</body>
+</html>
