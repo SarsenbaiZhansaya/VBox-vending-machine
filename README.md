@@ -66,6 +66,14 @@ and machine selection.
 
 This project is an educational prototype.
 Locations, payments and vending operations are simulated.
+December 21, 2026:
+
+- Product catalog
+- Product categories
+- Product search
+- Product availability
+- Product REST API
+- Selected vending machine integration
 
 ## Author
 

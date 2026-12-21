@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Products | VBox Smart Shop</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/products.css">
+</head>
+
+<body>
+
+<header class="shop-header">
+    <a href="/" class="shop-logo">VBox.</a>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="locations.html">Locations</a>
+        <a href="products.html" class="active">Products</a>
+    </nav>
+</header>
+
+<main class="shop-container">
+
+    <section class="shop-intro">
+        <span class="eyebrow">VBOX SMART SHOP</span>
+
+        <h1>Find your favorites.</h1>
+
+        <p>Discover snacks and drinks for every moment.</p>
+    </section>
+
+    <section class="machine-banner">
+        <div>
+            <small>SELECTED VENDING MACHINE</small>
+            <h3 id="machineName">No machine selected</h3>
+            <p id="machineAddress">
+                Choose a vending machine to get started.
+            </p>
+        </div>
+
+        <a href="locations.html" class="change-machine">
+            Change location
+        </a>
+    </section>
+
+    <section class="catalog-toolbar">
+
+        <div class="categories">
+            <button class="category active"
+                    data-category="All">All products</button>
+
+            <button class="category"
+                    data-category="Drinks">Drinks</button>
+
+            <button class="category"
+                    data-category="Chocolate">Chocolate</button>
+
+            <button class="category"
+                    data-category="Snacks">Snacks</button>
+        </div>
+
+        <input type="search"
+               id="productSearch"
+               placeholder="Search products...">
+
+    </section>
+
+    <p id="productCount"></p>
+
+    <section id="productGrid" class="product-grid">
+        <p>Loading products...</p>
+    </section>
+
+</main>
+
+<footer class="shop-footer">
+    <p>© 2026 VBox Smart Shop</p>
+    <p>Educational prototype · Version 0.3.0</p>
+</footer>
+
+<script src="js/products.js"></script>
+
+</body>
+</html>

@@ -180,8 +180,18 @@ document.addEventListener("DOMContentLoaded", () => {
     filter.addEventListener("change", renderMachines);
 
     continueBtn.addEventListener("click", () => {
-        message.textContent =
-            "Location saved. Product catalog is coming soon!";
+
+        const machine = machines.find(item =>
+            item.id === selectedId &&
+            item.status === "online"
+        );
+
+        if (!machine) {
+            message.textContent = "Please select a vending machine.";
+            return;
+        }
+
+        window.location.href = "/products.html";
     });
 
     loadMachines();
