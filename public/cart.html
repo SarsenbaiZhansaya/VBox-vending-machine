@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart | VBox Smart Shop</title>
+    <link rel="stylesheet" href="/css/cart.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="/" class="logo">V<span>Box.</span></a>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/locations.html">Locations</a>
+        <a href="/products.html">Products</a>
+        <a href="/cart.html" class="active">
+            Cart (<span id="cartCount">0</span>)
+        </a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <p class="eyebrow">VBOX SMART SHOP</p>
+    <h1>Your shopping cart</h1>
+    <p class="subtitle">Review your selected products.</p>
+
+    <div class="machine-info" id="machineInfo">
+        Loading location...
+    </div>
+
+    <div class="cart-layout">
+
+        <section class="cart-items" id="cartItems">
+        </section>
+
+        <aside class="summary">
+            <h2>Order summary</h2>
+
+            <div class="summary-row">
+                <span>Items</span>
+                <span id="totalItems">0</span>
+            </div>
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="subtotal">0 ₸</span>
+            </div>
+
+            <div class="summary-row total">
+                <span>Total</span>
+                <span id="totalPrice">0 ₸</span>
+            </div>
+
+            <button id="checkoutBtn" class="checkout-btn">
+                Proceed to checkout
+            </button>
+
+            <a href="/products.html" class="continue-link">
+                Continue shopping
+            </a>
+
+            <p class="note">
+                Payments are not available in this version.
+            </p>
+        </aside>
+
+    </div>
+
+</main>
+
+<footer>
+    © 2026 VBox Smart Shop
+</footer>
+
+<script src="/js/cart.js"></script>
+</body>
+</html>
