@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | VBox Smart Shop</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/checkout.css">
+</head>
+
+<body>
+
+<header class="checkout-header">
+    <a href="/" class="logo">VBox.</a>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="locations.html">Locations</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html">Cart</a>
+    </nav>
+</header>
+
+<main class="checkout-container">
+
+    <section class="checkout-intro">
+        <span>VBOX SMART SHOP</span>
+        <h1>Complete your order.</h1>
+        <p>Review your details and choose a payment method.</p>
+    </section>
+
+    <div class="demo-notice">
+        Demo checkout. No real money will be charged.
+    </div>
+
+    <section class="checkout-layout" id="checkoutLayout">
+
+        <form id="checkoutForm" class="checkout-card">
+
+            <h2>Contact information</h2>
+
+            <label for="customerName">Full name</label>
+
+            <input type="text"
+                   id="customerName"
+                   placeholder="Enter your name"
+                   required>
+
+            <label for="customerEmail">Email address</label>
+
+            <input type="email"
+                   id="customerEmail"
+                   placeholder="Enter your email"
+                   required>
+
+            <h2>Pickup location</h2>
+
+            <div class="pickup-location">
+                <h3 id="machineName">Loading...</h3>
+                <p id="machineAddress"></p>
+            </div>
+
+            <h2>Payment method</h2>
+
+            <label class="payment-option">
+                <input type="radio"
+                       name="payment"
+                       value="Bank card"
+                       checked>
+
+                <div>
+                    <strong>Bank card</strong>
+                    <p>Simulated card payment</p>
+                </div>
+            </label>
+
+            <label class="payment-option">
+                <input type="radio"
+                       name="payment"
+                       value="QR payment">
+
+                <div>
+                    <strong>QR payment</strong>
+                    <p>Simulated mobile payment</p>
+                </div>
+            </label>
+
+            <button type="submit"
+                    id="payButton"
+                    class="pay-button">
+
+                Confirm demo payment
+
+            </button>
+
+            <a href="cart.html" class="back-link">
+                Back to cart
+            </a>
+
+            <p id="paymentMessage" role="status"></p>
+
+        </form>
+
+        <aside class="checkout-card order-summary">
+
+            <h2>Order summary</h2>
+
+            <div id="orderItems"></div>
+
+            <div class="summary-row">
+                <span>Items</span>
+                <span id="totalItems">0</span>
+            </div>
+
+            <div class="summary-total">
+                <strong>Total</strong>
+                <strong id="orderTotal">0 ₸</strong>
+            </div>
+
+            <p class="summary-note">
+                All payments are simulated for educational purposes.
+            </p>
+
+        </aside>
+
+    </section>
+
+    <section id="successSection"
+             class="success-section"
+             hidden>
+
+        <div class="success-icon">✓</div>
+
+        <h2>Payment successful!</h2>
+
+        <p>Your demo order has been placed.</p>
+
+        <p>No real money was charged.</p>
+
+        <a href="locations.html" class="success-button">
+            Continue shopping
+        </a>
+
+    </section>
+
+</main>
+
+<footer class="checkout-footer">
+    <p>© 2026 VBox Smart Shop</p>
+    <p>Educational prototype · Version 0.5.0</p>
+</footer>
+
+<script src="js/checkout.js"></script>
+
+</body>
+</html>
