@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Order | VBox Smart Shop</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/order.css">
+</head>
+
+<body>
+
+<header class="order-header">
+
+    <a href="/" class="order-logo">VBox.</a>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="locations.html">Locations</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html">Cart</a>
+    </nav>
+
+</header>
+
+<main class="order-container">
+
+    <section id="emptyOrder" class="empty-order" hidden>
+
+        <h1>No order found</h1>
+
+        <p>Complete your purchase to receive a pickup code.</p>
+
+        <a href="locations.html" class="primary-button">
+            Start shopping
+        </a>
+
+    </section>
+
+    <section id="orderContent" hidden>
+
+        <div class="order-success">
+
+            <div class="success-circle">✓</div>
+
+            <span class="eyebrow">VBOX SMART SHOP</span>
+
+            <h1>Your order is confirmed!</h1>
+
+            <p>Your simulated payment was successful.</p>
+
+            <span id="orderStatus" class="status-badge">
+                Ready for pickup
+            </span>
+
+        </div>
+
+        <div class="order-layout">
+
+            <section class="order-card">
+
+                <h2>Pickup code</h2>
+
+                <p class="muted">
+                    Enter this code in the virtual vending machine
+                    to collect your products.
+                </p>
+
+                <div id="pickupCode" class="pickup-code">
+                    ------
+                </div>
+
+                <div class="location-box">
+
+                    <small>PICKUP LOCATION</small>
+
+                    <h3 id="machineName"></h3>
+
+                </div>
+
+                <div class="pickup-instructions">
+
+                    <h3>How to collect your order</h3>
+
+                    <p>1. Go to your selected VBox machine.</p>
+
+                    <p>2. Enter your six-digit pickup code.</p>
+
+                    <p>3. Collect your products.</p>
+
+                </div>
+
+                <form id="pickupForm">
+
+                    <h3>Virtual vending machine</h3>
+
+                    <input type="text"
+                           id="codeInput"
+                           placeholder="Enter pickup code"
+                           maxlength="6"
+                           inputmode="numeric"
+                           pattern="[0-9]{6}"
+                           required>
+
+                    <button type="submit"
+                            class="primary-button">
+
+                        Collect products
+
+                    </button>
+
+                </form>
+
+                <p id="pickupMessage" role="status"></p>
+
+                <div class="demo-label">
+                    Educational simulation. No physical products
+                    will be dispensed.
+                </div>
+
+            </section>
+
+            <section class="order-card receipt">
+
+                <h2>Order receipt</h2>
+
+                <div class="receipt-row">
+                    <span>Order number</span>
+                    <strong id="orderNumber"></strong>
+                </div>
+
+                <div class="receipt-row">
+                    <span>Date</span>
+                    <strong id="orderDate"></strong>
+                </div>
+
+                <div class="receipt-row">
+                    <span>Payment method</span>
+                    <strong id="paymentMethod"></strong>
+                </div>
+
+                <div class="receipt-row">
+                    <span>Payment status</span>
+                    <strong class="paid">Paid (Demo)</strong>
+                </div>
+
+                <div id="receiptItems"></div>
+
+                <div class="receipt-total">
+                    <strong>Total</strong>
+                    <strong id="orderTotal"></strong>
+                </div>
+
+                <button type="button"
+                        id="printButton"
+                        class="secondary-button">
+
+                    Print receipt
+
+                </button>
+
+                <a href="locations.html"
+                   class="continue-link">
+
+                    Continue shopping
+
+                </a>
+
+            </section>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="order-footer">
+    <p>© 2026 VBox Smart Shop</p>
+    <p>Educational prototype · Version 0.6.0</p>
+</footer>
+
+<script src="js/order.js"></script>
+
+</body>
+</html>

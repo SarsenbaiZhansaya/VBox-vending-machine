@@ -1,0 +1,392 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f8f5;
+    color: #17271e;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.order-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 25px 5%;
+    background: white;
+    border-bottom: 1px solid #dce7df;
+}
+
+.order-logo {
+    color: #147448;
+    font-size: 32px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.order-header nav {
+    display: flex;
+    gap: 30px;
+}
+
+.order-header nav a {
+    text-decoration: none;
+    color: #62746a;
+}
+
+.order-header nav a:hover {
+    color: #147448;
+}
+
+.order-container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 50px 35px;
+}
+
+.order-success {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.success-circle {
+    display: grid;
+    place-items: center;
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 25px;
+    background: #e1f1e7;
+    color: #147448;
+    border-radius: 50%;
+    font-size: 44px;
+}
+
+.eyebrow {
+    color: #147448;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.order-success h1 {
+    font-size: 42px;
+    margin: 18px 0;
+}
+
+.order-success p {
+    color: #68796e;
+    font-size: 18px;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 30px;
+    background: #e1f1e7;
+    color: #147448;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.order-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.order-card {
+    background: white;
+    border: 1px solid #dce7df;
+    border-radius: 20px;
+    padding: 30px;
+}
+
+.order-card h2 {
+    font-size: 25px;
+    margin: 0 0 20px;
+}
+
+.muted {
+    color: #68796e;
+    line-height: 1.6;
+}
+
+.pickup-code {
+    text-align: center;
+    background: #e1f1e7;
+    border: 2px dashed #8dbda1;
+    border-radius: 16px;
+    color: #147448;
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: 10px;
+    padding: 30px 10px;
+    margin: 25px 0;
+}
+
+.location-box {
+    background: #f4f8f5;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.location-box small {
+    color: #147448;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.location-box h3 {
+    margin: 12px 0 0;
+}
+
+.pickup-instructions {
+    margin: 30px 0;
+}
+
+.pickup-instructions p {
+    color: #68796e;
+    line-height: 1.5;
+}
+
+#pickupForm {
+    border-top: 1px solid #dce7df;
+    padding-top: 20px;
+}
+
+#codeInput {
+    width: 100%;
+    padding: 16px;
+    margin: 10px 0 15px;
+    border: 1px solid #dce7df;
+    border-radius: 10px;
+    font-size: 18px;
+    text-align: center;
+    outline: none;
+}
+
+#codeInput:focus {
+    border-color: #147448;
+}
+
+.primary-button {
+    display: inline-block;
+    width: 100%;
+    padding: 17px 25px;
+    background: #147448;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.primary-button:hover {
+    background: #105c39;
+}
+
+.demo-label {
+    margin-top: 25px;
+    padding: 15px;
+    background: #f4f8f5;
+    border-radius: 10px;
+    font-size: 13px;
+    color: #68796e;
+    line-height: 1.5;
+}
+
+.receipt-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 16px 0;
+    border-bottom: 1px solid #e2eae4;
+}
+
+.receipt-row span {
+    color: #68796e;
+}
+
+.receipt-row strong {
+    text-align: right;
+    font-size: 14px;
+}
+
+.paid {
+    color: #147448;
+}
+
+#receiptItems {
+    margin: 20px 0;
+}
+
+.receipt-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #e2eae4;
+}
+
+.receipt-icon {
+    display: grid;
+    place-items: center;
+    width: 55px;
+    height: 55px;
+    background: #eaf4ed;
+    border-radius: 10px;
+    font-size: 27px;
+}
+
+.receipt-info {
+    flex: 1;
+}
+
+.receipt-info h4 {
+    margin: 0 0 7px;
+}
+
+.receipt-info p {
+    margin: 0;
+    color: #68796e;
+    font-size: 14px;
+}
+
+.receipt-price {
+    color: #147448;
+    font-weight: bold;
+}
+
+.receipt-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 25px;
+    padding: 20px 0;
+}
+
+.secondary-button {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #147448;
+    border-radius: 12px;
+    color: #147448;
+    background: white;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.secondary-button:hover {
+    background: #eaf4ed;
+}
+
+.continue-link {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    text-decoration: none;
+    color: #147448;
+    font-weight: bold;
+}
+
+.message-success {
+    color: #147448;
+    background: #e1f1e7;
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.message-error {
+    color: #b34242;
+    background: #fff0f0;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.empty-order {
+    text-align: center;
+    background: white;
+    padding: 60px 30px;
+    border-radius: 20px;
+}
+
+.empty-order .primary-button {
+    width: auto;
+    margin-top: 20px;
+}
+
+.order-footer {
+    text-align: center;
+    color: #68796e;
+    font-size: 14px;
+    padding: 30px;
+}
+
+@media (max-width: 800px) {
+
+    .order-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .order-header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .order-header nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .order-container {
+        padding: 30px 18px;
+    }
+
+    .order-success h1 {
+        font-size: 30px;
+    }
+
+    .order-card {
+        padding: 22px;
+    }
+
+    .pickup-code {
+        font-size: 35px;
+        letter-spacing: 6px;
+    }
+}
+
+@media print {
+
+    body {
+        background: white;
+    }
+
+    .order-header,
+    .order-footer,
+    .order-success,
+    .order-card:not(.receipt),
+    #printButton,
+    .continue-link {
+        display: none !important;
+    }
+
+    .order-layout {
+        display: block;
+    }
+
+    .receipt {
+        border: none;
+    }
+}
