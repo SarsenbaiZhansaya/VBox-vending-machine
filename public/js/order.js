@@ -35,7 +35,6 @@ function saveOrder() {
 }
 
 function initializeOrder() {
-
     if (!order || !Array.isArray(order.items)) {
         emptyOrder.hidden = false;
         return;
@@ -57,8 +56,10 @@ function initializeOrder() {
         saveOrder();
     } catch {
         emptyOrder.hidden = false;
+
         emptyOrder.querySelector("h1").textContent =
             "Unable to save order";
+
         return;
     }
 
@@ -68,7 +69,6 @@ function initializeOrder() {
 }
 
 function renderOrder() {
-
     document.getElementById("pickupCode")
         .textContent = order.pickupCode;
 
@@ -93,20 +93,26 @@ function renderOrder() {
 }
 
 function renderReceiptItems() {
-
     const container =
         document.getElementById("receiptItems");
 
     container.replaceChildren();
 
     order.items.forEach(item => {
-
         const row = document.createElement("div");
         row.className = "receipt-item";
 
         const icon = document.createElement("div");
         icon.className = "receipt-icon";
-        icon.textContent = item.icon;
+
+        if (item.image) {
+            const image = document.createElement("img");
+            image.src = item.image;
+            image.alt = item.name;
+            icon.appendChild(image);
+        } else {
+            icon.textContent = item.icon;
+        }
 
         const info = document.createElement("div");
         info.className = "receipt-info";
@@ -131,11 +137,9 @@ function renderReceiptItems() {
 }
 
 function updateStatus() {
-
     const status = document.getElementById("orderStatus");
 
     if (order.pickupStatus === "collected") {
-
         status.textContent = "Order collected";
 
         pickupForm.hidden = true;
@@ -146,15 +150,12 @@ function updateStatus() {
         pickupMessage.className = "message-success";
 
     } else {
-
         status.textContent = "Ready for pickup";
-
         pickupForm.hidden = false;
     }
 }
 
 pickupForm.addEventListener("submit", event => {
-
     event.preventDefault();
 
     if (!order || order.pickupStatus === "collected") {
@@ -165,7 +166,6 @@ pickupForm.addEventListener("submit", event => {
         .value.trim();
 
     if (code !== order.pickupCode) {
-
         pickupMessage.textContent =
             "Incorrect pickup code. Please try again.";
 
@@ -181,6 +181,7 @@ pickupForm.addEventListener("submit", event => {
     try {
         saveOrder();
         updateStatus();
+
     } catch {
         order.pickupStatus = "ready";
         delete order.collectedAt;

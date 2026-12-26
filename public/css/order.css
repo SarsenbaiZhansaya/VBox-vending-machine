@@ -390,3 +390,49 @@ body {
         border: none;
     }
 }
+/* Receipt product images */
+
+.receipt-icon {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    background: white;
+    border: 1px solid #e3ebe6;
+    padding: 6px;
+    overflow: hidden;
+}
+
+.receipt-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.receipt-info {
+    min-width: 0;
+}
+
+.receipt-price {
+    white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+    .receipt-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .receipt-item {
+        gap: 10px;
+    }
+
+    .pickup-code {
+        font-size: 30px;
+        letter-spacing: 4px;
+    }
+
+    .receipt-total {
+        font-size: 21px;
+    }
+}

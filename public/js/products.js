@@ -45,6 +45,15 @@ async function loadProducts() {
 
         products = await response.json();
 
+        cart = cart.map(item => {
+            const product = products.find(p => p.id === item.id);
+
+            return product
+                ? { ...item, image: product.image }
+                : item;
+        });
+
+        saveCart();
         renderProducts();
 
     } catch (error) {
@@ -90,7 +99,9 @@ function renderProducts() {
             <article class="product-card">
 
                 <div class="product-image">
-                    ${product.icon}
+                    <img src="${product.image}"
+                         alt="${product.name}"
+                         loading="lazy">
                 </div>
 
                 <div class="product-category">
@@ -152,6 +163,7 @@ function addToCart(id) {
         }
 
         existing.quantity++;
+        existing.image = product.image;
 
     } else {
         cart.push({
@@ -160,6 +172,7 @@ function addToCart(id) {
             category: product.category,
             price: product.price,
             icon: product.icon,
+            image: product.image,
             stock: product.stock,
             quantity: 1
         });

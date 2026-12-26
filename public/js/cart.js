@@ -23,7 +23,9 @@ async function loadMachine() {
     }
 
     try {
-        const response = await fetch(`/api/machines/${machineId}`);
+        const response = await fetch(
+            `/api/machines/${encodeURIComponent(machineId)}`
+        );
 
         if (!response.ok) {
             throw new Error("Location not found");
@@ -31,7 +33,9 @@ async function loadMachine() {
 
         const machine = await response.json();
 
-        info.textContent = `Selected location: ${machine.name} — ${machine.address}`;
+        info.textContent =
+            `Selected location: ${machine.name} — ${machine.address}`;
+
     } catch (error) {
         info.textContent = "Unable to load location.";
     }
@@ -57,17 +61,24 @@ function renderCart() {
         item.className = "cart-item";
 
         item.innerHTML = `
-            <div class="product-icon">${product.icon}</div>
+            <div class="product-icon">
+                ${product.image
+                    ? `<img src="${product.image}"
+                            alt="${product.name}">`
+                    : product.icon}
+            </div>
 
             <div class="product-info">
                 <h3>${product.name}</h3>
                 <p>${product.category}</p>
+
                 <span class="product-price">
                     ${formatPrice(product.price * product.quantity)}
                 </span>
             </div>
 
             <div class="quantity">
+
                 <button onclick="changeQuantity(${product.id}, -1)"
                     ${product.quantity <= 1 ? "disabled" : ""}>
                     −
@@ -79,6 +90,7 @@ function renderCart() {
                     ${product.quantity >= product.stock ? "disabled" : ""}>
                     +
                 </button>
+
             </div>
 
             <button class="remove-btn"
@@ -133,7 +145,9 @@ function updateSummary() {
 }
 
 checkoutBtn.addEventListener("click", () => {
-    alert("Checkout will be available in the next version.");
+    if (cart.length > 0 && machineId) {
+        window.location.href = "/checkout.html";
+    }
 });
 
 loadMachine();

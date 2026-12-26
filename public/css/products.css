@@ -350,3 +350,61 @@ body {
     opacity: 1;
     transform: translateY(0);
 }
+/* Final product image design */
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.product-image {
+    height: 230px;
+    background: #ffffff;
+    border: 1px solid #edf1ee;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.05);
+}
+
+.product-card h3 {
+    min-height: 28px;
+}
+
+.product-bottom {
+    margin-top: auto;
+}
+
+.add-to-cart {
+    min-height: 46px;
+}
+
+@media (max-width: 550px) {
+    .product-image {
+        height: 210px;
+        padding: 15px;
+    }
+
+    .shop-header nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .notification {
+        left: 15px;
+        right: 15px;
+        bottom: 15px;
+        text-align: center;
+    }
+}

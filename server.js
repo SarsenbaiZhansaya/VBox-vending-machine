@@ -3,6 +3,7 @@ const path = require("path");
 
 const machines = require("./src/data/machines");
 const products = require("./src/data/products");
+const { version } = require("./package.json");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -14,7 +15,7 @@ app.get("/api/health", (req, res) => {
     res.json({
         application: "VBox Smart Shop",
         status: "ok",
-        version: "0.3.0"
+        version: version
     });
 });
 
@@ -54,7 +55,13 @@ app.get("/api/products/:id", (req, res) => {
     res.json(product);
 });
 
+app.use("/api", (req, res) => {
+    res.status(404).json({
+        message: "API endpoint not found"
+    });
+});
+
 app.listen(PORT, () => {
-    console.log(`VBox Smart Shop is running`);
+    console.log(`VBox Smart Shop v${version} is running`);
     console.log(`http://localhost:${PORT}`);
 });

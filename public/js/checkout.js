@@ -75,7 +75,6 @@ function renderOrder() {
     if (cart.length === 0) {
         container.textContent = "Your cart is empty.";
         payButton.disabled = true;
-        return;
     }
 
     cart.forEach(item => {
@@ -84,7 +83,15 @@ function renderOrder() {
 
         const icon = document.createElement("div");
         icon.className = "order-item-icon";
-        icon.textContent = item.icon;
+
+        if (item.image) {
+            const image = document.createElement("img");
+            image.src = item.image;
+            image.alt = item.name;
+            icon.appendChild(image);
+        } else {
+            icon.textContent = item.icon;
+        }
 
         const info = document.createElement("div");
         info.className = "order-item-info";
@@ -117,6 +124,14 @@ function renderOrder() {
         .textContent = formatPrice(calculateTotal());
 }
 
+function generatePickupCode() {
+    const random = new Uint32Array(1);
+
+    crypto.getRandomValues(random);
+
+    return String(100000 + random[0] % 900000);
+}
+
 form.addEventListener("submit", event => {
     event.preventDefault();
 
@@ -134,9 +149,9 @@ form.addEventListener("submit", event => {
 
     const payment = document.querySelector(
         'input[name="payment"]:checked'
-    ).value;
+    );
 
-    if (!name || !email) {
+    if (!name || !email || !payment) {
         message.textContent = "Please complete all fields.";
         return;
     }
@@ -146,14 +161,19 @@ form.addEventListener("submit", event => {
     message.textContent = "";
 
     setTimeout(() => {
+        const id = Date.now();
+
         const order = {
-            id: Date.now(),
+            id: id,
+            orderNumber: "VB-" + id,
             machineId: machineId,
             machineName: machine.name,
             items: cart,
             total: calculateTotal(),
-            paymentMethod: payment,
+            paymentMethod: payment.value,
             status: "paid_demo",
+            pickupCode: generatePickupCode(),
+            pickupStatus: "ready",
             createdAt: new Date().toISOString()
         };
 
@@ -165,16 +185,7 @@ form.addEventListener("submit", event => {
 
             localStorage.removeItem(cartKey);
 
-            document.getElementById("checkoutLayout")
-                .hidden = true;
-
-            document.getElementById("successSection")
-                .hidden = false;
-
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
+            window.location.href = "/order.html";
 
         } catch (error) {
             message.textContent = "Unable to save your demo order.";

@@ -302,3 +302,37 @@ footer {
         height: 70px;
     }
 }
+/* Product thumbnails */
+
+.product-icon {
+    background: white;
+    border: 1px solid #e3ebe6;
+    padding: 8px;
+    overflow: hidden;
+}
+
+.product-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.product-info {
+    min-width: 0;
+}
+
+@media (max-width: 500px) {
+    .cart-item {
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .product-info {
+        min-width: 100px;
+    }
+
+    .remove-btn {
+        margin-left: auto;
+    }
+}

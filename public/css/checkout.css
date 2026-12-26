@@ -329,3 +329,44 @@ body {
         padding: 22px;
     }
 }
+/* Checkout product images */
+
+.order-item-icon {
+    width: 70px;
+    height: 70px;
+    flex-shrink: 0;
+    background: white;
+    border: 1px solid #e3ebe6;
+    padding: 6px;
+    overflow: hidden;
+}
+
+.order-item-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.order-item-info {
+    min-width: 0;
+}
+
+.order-item-price {
+    white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+    .order-item {
+        gap: 10px;
+    }
+
+    .order-item-icon {
+        width: 50px;
+        height: 50px;
+    }
+
+    .summary-total {
+        font-size: 20px;
+    }
+}
